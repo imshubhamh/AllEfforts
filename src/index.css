@@ -1,0 +1,17 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+@layer base {
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+  body { @apply bg-mist text-ink font-sans; }
+  .dark body { @apply bg-slate-950 text-slate-100; }
+  :focus-visible { @apply outline-none ring-2 ring-brand ring-offset-2 ring-offset-white dark:ring-offset-slate-950; }
+}
+@layer components {
+  .card { @apply rounded-xl border border-line bg-white dark:border-slate-800 dark:bg-slate-900; }
+  .btn { @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-4 py-2 text-sm font-medium transition-colors; }
+  .btn-primary { @apply btn bg-ink text-white hover:bg-slate-800 dark:bg-white dark:text-ink dark:hover:bg-slate-200; }
+  .btn-brand { @apply btn bg-brand text-white hover:bg-blue-700; }
+  .btn-ghost { @apply btn border border-line bg-white hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800; }
+  .wrap { @apply mx-auto w-full max-w-6xl px-5; }
+  .sub { @apply text-muted dark:text-slate-400; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
